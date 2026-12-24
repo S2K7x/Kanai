@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { build } from 'esbuild';
 import JavaScriptObfuscator from 'javascript-obfuscator';
 
-const sources = ['script.js', 'poker.js'];
+const sources = ['script.js', 'poker.js', 'pool.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 
@@ -26,11 +27,15 @@ for (const file of sources) {
   await writeFile(`dist/${file}`, result.getObfuscatedCode());
 }
 
+// The physics and renderers run every frame: minify them, but leave out the
+// obfuscator's string lookups. pool3d.js is bundled with the parts of Three.js it uses.
+await build({ entryPoints: ['pool-engine.js', 'pool2d.js'], outdir: 'dist', minify: true, target: 'es2020' });
+await build({ entryPoints: ['pool3d.js'], outdir: 'dist', bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'inline' });
+
 const html = await readFile('index.html', 'utf8');
-await writeFile('dist/index.html', html
-  .replace('src="dist/script.js"', 'src="script.js"')
-  .replace('src="dist/poker.js"', 'src="poker.js"'));
+await writeFile('dist/index.html', html.replaceAll('src="dist/', 'src="'));
 await cp('style.css', 'dist/style.css');
+await cp('pool.css', 'dist/pool.css');
 await cp('assets', 'dist/assets', { recursive: true });
 await cp('leaderboard.html', 'dist/leaderboard.html');
 await cp('manifest.webmanifest', 'dist/manifest.webmanifest');

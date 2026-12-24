@@ -1530,15 +1530,15 @@
     if (oppHost) oppHost.innerHTML = BOT_ROSTER.map((b, i) => `<button type="button" class="opp" data-opp="${i}" role="radio" aria-checked="false" title="${escapeHTML(b.name)} — ${escapeHTML(b.style)}"><span class="opp-avatar" style="background:${b.avatar}">${b.name[0]}</span><b>${escapeHTML(b.name.split(' ')[0])}</b><small>${escapeHTML(b.style)}</small></button>`).join('');
     let bonusReady = false, returning = false;
     const syncPicker = () => {
-      document.querySelectorAll('.mode-card').forEach(btn => { const on = btn.dataset.mode === selectedMode; toggle(btn, 'on', on); btn.setAttribute('aria-checked', String(on)); });
-      document.querySelectorAll('.opp').forEach(btn => { const on = Number(btn.dataset.opp) === selectedOpp; toggle(btn, 'on', on); btn.setAttribute('aria-checked', String(on)); });
+      document.querySelectorAll('.mode-card[data-mode]').forEach(btn => { const on = btn.dataset.mode === selectedMode; toggle(btn, 'on', on); btn.setAttribute('aria-checked', String(on)); });
+      document.querySelectorAll('.opp[data-opp]').forEach(btn => { const on = Number(btn.dataset.opp) === selectedOpp; toggle(btn, 'on', on); btn.setAttribute('aria-checked', String(on)); });
       const hu = $('hu-options'); if (hu) hu.hidden = selectedMode !== 'headsup';
       const btnText = $('btn-play-text');
       if (btnText && !$('btn-play').disabled) btnText.textContent = bonusReady ? 'Play & claim bonus'
         : selectedMode === 'headsup' ? `Challenge ${BOT_ROSTER[selectedOpp].name.split(' ')[0]}` : selectedMode === 'tourney' ? 'Start the tournament' : returning ? 'Continue playing' : 'Play now';
     };
-    document.querySelectorAll('.mode-card').forEach(btn => btn.addEventListener('click', () => { selectedMode = btn.dataset.mode; syncPicker(); }));
-    document.querySelectorAll('.opp').forEach(btn => btn.addEventListener('click', () => { selectedOpp = Number(btn.dataset.opp); syncPicker(); }));
+    document.querySelectorAll('.mode-card[data-mode]').forEach(btn => btn.addEventListener('click', () => { selectedMode = btn.dataset.mode; syncPicker(); }));
+    document.querySelectorAll('.opp[data-opp]').forEach(btn => btn.addEventListener('click', () => { selectedOpp = Number(btn.dataset.opp); syncPicker(); }));
 
     const last = store.get('kanai_last_player', null);
     const box = $('returning');
@@ -1555,6 +1555,7 @@
       returning = true;
     }
     syncPicker();
+    window.addEventListener('kanai:game-changed', syncPicker);   // the billiards picker shares the play button
   })();
 
   /* ======================================================================

@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
   },
   "devDependencies": {
-    "javascript-obfuscator": "^4.1.1"
+    "esbuild": "^0.28.2",
+    "javascript-obfuscator": "^4.1.1",
+    "three": "^0.188.0"
   }
 }

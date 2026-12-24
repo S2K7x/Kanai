@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pool.css" />
 </head>
 <body>
   <main id="screen-username" class="entry-screen">
@@ -25,9 +26,11 @@
       <div class="entry-card">
         <a class="brand" href="#" aria-label="Kanai Poker home"><img class="brand-mark" src="assets/kanai-mark.svg" alt="" width="40" height="40" /><span class="brand-name">KANAI<small>POKER</small></span></a>
         <div class="entry-copy">
-          <p class="eyebrow"><span class="live-dot"></span> NO-LIMIT HOLD’EM · CASH, DUELS &amp; SIT &amp; GO</p>
+          <p class="eyebrow" data-for="pool" hidden><span class="live-dot"></span> 8-BALL BILLIARDS · 2D &amp; 3D</p>
+          <p class="eyebrow" data-for="poker"><span class="live-dot"></span> NO-LIMIT HOLD’EM · CASH, DUELS &amp; SIT &amp; GO</p>
           <h1>Take your <span class="grad">seat.</span></h1>
-          <p>Real betting rounds against opponents who each play their own way — a full table, a one-on-one duel or a rising-blinds tournament. Free chips, no real money.</p>
+          <p data-for="pool" hidden>Real ball physics, spin and cushions. Play a bot, a friend on the same device or the table alone, and switch between 2D and 3D whenever you like.</p>
+          <p data-for="poker">Real betting rounds against opponents who each play their own way — a full table, a one-on-one duel or a rising-blinds tournament. Free chips, no real money.</p>
         </div>
 
         <div id="returning" class="returning" hidden>
@@ -44,8 +47,29 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg>
             </button>
           </div>
-          <span class="field-label">TABLE</span>
-          <div class="mode-picker" role="radiogroup" aria-label="Table type">
+          <span class="field-label">GAME</span>
+          <div class="game-picker" role="radiogroup" aria-label="Game">
+            <button type="button" data-game="poker" role="radio" aria-checked="true">♠&nbsp; Poker</button>
+            <button type="button" data-game="pool" role="radio" aria-checked="false">🎱&nbsp; Billiards</button>
+          </div>
+          <div class="pool-setup" data-for="pool" hidden>
+            <span class="field-label">MODE</span>
+            <div class="mode-picker" role="radiogroup" aria-label="Billiards mode">
+              <button type="button" class="mode-card pool-card" data-pool-mode="bot" role="radio" aria-checked="true"><span class="mode-icon ball" aria-hidden="true">🎱</span><b>8-Ball</b><small>You vs a bot</small></button>
+              <button type="button" class="mode-card pool-card" data-pool-mode="two" role="radio" aria-checked="false"><span class="mode-icon ball" aria-hidden="true">🤝</span><b>2 players</b><small>Same device, take turns</small></button>
+              <button type="button" class="mode-card pool-card" data-pool-mode="practice" role="radio" aria-checked="false"><span class="mode-icon ball" aria-hidden="true">🎯</span><b>Practice</b><small>No rules, no rush</small></button>
+            </div>
+            <div id="pool-opp-wrap" class="hu-options">
+              <span class="field-label">CHOOSE YOUR OPPONENT</span>
+              <div id="pool-opponents" class="opponent-picker" role="radiogroup" aria-label="Billiards opponent"></div>
+            </div>
+            <div class="game-picker compact" role="radiogroup" aria-label="View">
+              <button type="button" data-pool-view="3d" role="radio" aria-checked="true">3D view</button>
+              <button type="button" data-pool-view="2d" role="radio" aria-checked="false">2D view</button>
+            </div>
+          </div>
+          <div data-for="poker"><span class="field-label">TABLE</span></div>
+          <div class="mode-picker" data-for="poker" role="radiogroup" aria-label="Table type">
             <button type="button" class="mode-card" data-mode="solo" role="radio" aria-checked="true">
               <span class="mode-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <b>6-Max table</b><small>You vs 5 opponents</small>
@@ -59,15 +83,20 @@
               <b>Sit &amp; Go</b><small>Rising blinds, last one standing wins</small>
             </button>
           </div>
-          <div id="hu-options" class="hu-options" hidden>
+          <div data-for="poker"><div id="hu-options" class="hu-options" hidden>
             <span class="field-label">CHOOSE YOUR OPPONENT</span>
             <div id="opponent-picker" class="opponent-picker" role="radiogroup" aria-label="Opponent"></div>
-          </div>
+          </div></div>
           <button id="btn-play" class="primary-button" type="submit"><span id="btn-play-text">Play now</span><span class="cta-arrow" aria-hidden="true">→</span></button>
           <p id="username-error" class="form-error" role="alert" hidden></p>
         </form>
 
-        <ul class="feature-list">
+        <ul class="feature-list" data-for="pool" hidden>
+          <li><span class="fi">◎</span><div><b>Real physics</b><small>Spin, follow, draw, cushions</small></div></li>
+          <li><span class="fi">◫</span><div><b>2D or 3D</b><small>Switch in the middle of a game</small></div></li>
+          <li><span class="fi">★</span><div><b>Shared progress</b><small>Wins add XP and chips</small></div></li>
+        </ul>
+        <ul class="feature-list" data-for="poker">
           <li><span class="fi">♠</span><div><b>Real poker</b><small>Blinds, side pots, showdowns</small></div></li>
           <li><span class="fi">★</span><div><b>Level up</b><small>XP, achievements, daily bonus</small></div></li>
           <li><span class="fi">⚡</span><div><b>Fast play</b><small>Keys, pre-actions, auto-deal</small></div></li>
@@ -76,7 +105,8 @@
       </div>
 
       <div class="entry-visual" aria-hidden="true">
-        <div class="showcase">
+        <div class="pool-showcase-wrap" data-for="pool" hidden><canvas id="pool-showcase"></canvas></div>
+        <div class="showcase" data-for="poker">
           <div class="showcase-glow"></div>
           <div class="showcase-pot"><span>POT</span><b>12,500</b></div>
           <div class="showcase-cards">
@@ -215,7 +245,67 @@
       <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
     </section>
   </main>
+
+  <main id="screen-pool" class="pool-screen" hidden>
+    <div id="pool-screen-inner" class="pl-inner" data-phase="idle">
+      <div id="pool-stage" class="pl-stage" role="application" aria-label="Billiards table. Arrow keys aim, hold space for power, V changes the view."><canvas id="pool-3d" hidden></canvas><canvas id="pool-2d"></canvas></div>
+      <button id="btn-pool-back" class="pl-round pl-back pl-glass" type="button" aria-label="Back to the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <div class="pl-vs">
+        <div class="pl-player pl-glass left" id="pp-0">
+          <div class="pl-info"><span class="pl-name" id="pp-name-0"></span><span class="pl-balls" id="pp-balls-0" role="img"></span></div>
+          <span class="pl-ring"><span class="pl-av" id="pp-av-0" aria-hidden="true"></span></span>
+        </div>
+        <b>VS</b>
+        <div class="pl-player pl-glass right" id="pp-1">
+          <div class="pl-info"><span class="pl-name" id="pp-name-1"></span><span class="pl-balls" id="pp-balls-1" role="img"></span></div>
+          <span class="pl-ring"><span class="pl-av" id="pp-av-1" aria-hidden="true"></span></span>
+        </div>
+      </div>
+      <button id="btn-pool-settings" class="pl-round pl-gear pl-glass" type="button" aria-label="Table settings and rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h9m6 0h3M3 16.5h3m6 0h9"/><circle cx="15" cy="7.5" r="2.7"/><circle cx="9" cy="16.5" r="2.7"/></svg></button>
+      <div id="pool-msg" class="pl-msg" role="status" hidden></div>
+      <div class="pl-side">
+        <div id="pool-power" class="pl-power pl-glass" role="slider" tabindex="0" aria-label="Shot power: slide up and release to shoot" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-knob"><b id="power-val"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></div>
+        <button id="btn-view" class="pl-round pl-glass" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="12.5" height="12" rx="3" fill="currentColor"/><path d="m18 10.5 3.5-2.5v8L18 13.5z" fill="currentColor"/></svg><small id="view-label">TO 2D</small></button>
+      </div>
+      <button id="btn-spin" class="pl-round pl-spin pl-glass" type="button" aria-label="Choose where to hit the cue ball"><span class="cue-face"><i id="spin-dot"></i></span></button>
+      <div class="pl-bottom">
+        <p id="pool-hint" class="pl-hint"></p>
+        <div id="pool-dial" class="pl-dial pl-glass" aria-hidden="true"></div>
+        <button id="btn-place" class="pl-cta" type="button" hidden>Place cue ball</button>
+      </div>
+      <div id="spin-panel" class="pl-panel pl-glass spin-panel" hidden>
+        <h3>Where to hit the ball</h3>
+        <div id="spin-ball" class="cue-face"><i id="spin-dot-big"></i></div>
+        <button id="spin-reset" class="pl-link" type="button">Centre it</button>
+      </div>
+      <div id="pool-settings" class="pl-panel pl-glass pl-settings" hidden>
+        <h3>Cloth</h3>
+        <div id="cloth-picker" class="cloths" role="radiogroup" aria-label="Cloth colour"></div>
+        <button id="btn-rerack" class="pl-cta" type="button" hidden>Rack again</button>
+        <label class="pl-switch">Aiming line <input id="pool-guide" type="checkbox" /></label>
+        <label class="pl-switch">Sound <input id="pool-sound" type="checkbox" /></label>
+        <details>
+          <summary>Rules and controls</summary>
+          <p>The first ball potted after the break decides who plays solids (1–7) and who plays stripes (9–15). Pot all of yours, then the 8 to win. Any pocket counts.</p>
+          <p>Potting the 8 early, or fouling while potting it, loses the game.</p>
+          <p>Fouls give your opponent the cue ball in hand: potting the cue ball, hitting the wrong ball first or nothing at all, no ball touching a cushion after contact, or running out of time.</p>
+          <p>Keyboard: arrows aim (Shift for fine), hold Space for power, V switches 2D and 3D. Pinch or scroll to zoom in 3D.</p>
+        </details>
+      </div>
+      <div id="pool-loading" class="pl-loading pl-glass" role="status" hidden>Setting up the 3D table…</div>
+      <div id="pool-end" class="pl-end" role="dialog" aria-modal="true" aria-labelledby="pe-title" hidden>
+        <div class="pl-panel pl-glass pl-end-card">
+          <h2 id="pe-title"></h2><p id="pe-sub"></p><div id="pe-rewards" class="pl-rewards"></div>
+          <button id="btn-pool-again" class="pl-cta" type="button">Play again</button>
+          <button id="btn-pool-menu" class="pl-link" type="button">Back to the menu</button>
+        </div>
+      </div>
+    </div>
+  </main>
   <script src="dist/script.js" defer></script>
   <script src="dist/poker.js" defer></script>
+  <script src="dist/pool-engine.js" defer></script>
+  <script src="dist/pool2d.js" defer></script>
+  <script src="dist/pool.js" defer></script>
 </body>
 </html>
