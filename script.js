@@ -10,6 +10,7 @@
   const usernameError = document.getElementById('username-error');
   const screenUsername = document.getElementById('screen-username');
   const screenGame = document.getElementById('screen-game');
+  const screenPool = document.getElementById('screen-pool');
   const sessionId = window.crypto?.randomUUID?.() || `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   const sessionStartedAt = Date.now();
   let user = { username: '', country: '', countryCode: '', flag: 'UN' };
@@ -125,14 +126,16 @@
   window.kanaiProfile = () => ({ ...user });
 
   function startGame() {
+    const pool = window.kanaiGame === 'pool';
+    const screen = pool ? screenPool : screenGame;
     screenUsername.hidden = true;
-    screenGame.hidden = false;
-    requestAnimationFrame(() => screenGame.classList.add('active'));
+    screen.hidden = false;
+    requestAnimationFrame(() => screen.classList.add('active'));
     if (!sessionStarted) {
       sessionStarted = true;
-      send('session_start', { game: 'Texas Hold’em', entryMethod: 'username' });
+      send('session_start', { game: pool ? 'Billiards' : 'Texas Hold’em', entryMethod: 'username' });
     }
-    window.dispatchEvent(new CustomEvent('kanai:start', { detail: { ...user } }));
+    window.dispatchEvent(new CustomEvent(pool ? 'kanai:start-pool' : 'kanai:start', { detail: { ...user } }));
   }
   function saveProfile() {
     try {

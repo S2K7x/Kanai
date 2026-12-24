@@ -1,7 +1,7 @@
 {
   "name": "Kanai Poker — Texas Hold'em",
   "short_name": "Kanai Poker",
-  "description": "Free No-Limit Texas Hold'em against sharp opponents. 6-max or heads-up. Play money only.",
+  "description": "Free No-Limit Texas Hold'em against sharp opponents. 6-max or heads-up, plus 8-ball billiards in 2D and 3D. Play money only.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

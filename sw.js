@@ -3,7 +3,8 @@
    gets a fresh cache and old ones are removed on activate. */
 const VERSION = '__BUILD_ID__';
 const CACHE = 'kanai-' + VERSION;
-const SHELL = ['./', 'index.html', 'style.css', 'script.js', 'poker.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'style.css', 'script.js', 'poker.js',
+  'pool.css', 'pool-engine.js', 'pool2d.js', 'pool.js', 'manifest.webmanifest',
   'assets/kanai-mark.svg', 'assets/kanai-logo.svg', 'assets/kanai-touch.png', 'assets/kanai-192.png'];
 
 self.addEventListener('install', event => {
